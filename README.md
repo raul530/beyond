@@ -1,67 +1,78 @@
-# Beyond
+Markdown
+<div align="center">
 
-> "Life is impermanent, do not waste your life in vain."
+# BEYOND
 
-Ferramenta CLI em Python que se conecta ao seu navegador (Chrome), captura a timeline do Twitter/X, utiliza IA (Google Gemini) para resumir o conteúdo e gera um relatório em PDF.
+> *"Life is impermanent, do not waste your life in vain."*
 
-Diferente de bots tradicionais, o **Beyond** não tenta fazer login ou quebrar CAPTCHAs. Ele utiliza o protocolo CDP para ler o que você já está vendo na sua tela, garantindo maior segurança e estabilidade.
+![Python](https://img.shields.io/badge/python-3.9+-blue?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+![Status](https://img.shields.io/badge/status-stable-orange?style=flat-square)
 
-## Instalação
+</div>
 
-1. **Instale as dependências:**
-   ```bash
-   pip install playwright google-generativeai fpdf rich python-dotenv requests
-Instale os binários do Playwright:
+---
+
+## 📋 Sobre o Projeto
+
+Ferramenta CLI (Command Line Interface) desenvolvida em Python para curadoria de conteúdo pessoal.
+
+O **Beyond** conecta-se a uma instância ativa do Google Chrome via **CDP (Chrome DevTools Protocol)** para capturar a timeline do usuário no X (Twitter). Diferente de scrapers tradicionais, ele utiliza a sessão autenticada do próprio navegador, garantindo segurança e evitando bloqueios por CAPTCHA. O conteúdo é processado por IA Generativa para criar resumos executivos em PDF.
+
+---
+
+## ⚙️ Arquitetura Técnica
+
+| Componente | Tecnologia | Função |
+| :--- | :--- | :--- |
+| **Core** | Python | Orquestração do fluxo e lógica principal. |
+| **Conexão** | Playwright (CDP) | Comunicação via WebSocket com o navegador aberto (Porta 9222). |
+| **Inteligência** | Google Gemini 1.5 | Análise multimodal (Texto + Imagem) e sumarização. |
+| **Renderização** | FPDF | Geração do relatório final em formato PDF. |
+| **Interface** | Rich | Formatação visual no terminal (logs e barras de progresso). |
+
+---
+
+## 📦 Instalação
+
+Siga os passos abaixo para configurar o ambiente de desenvolvimento.
+
+### 1. Instalar Dependências
+```bash
+pip install playwright google-generativeai fpdf rich python-dotenv requests
+2. Configurar Drivers
+Necessário para o funcionamento do Playwright.
 
 Bash
 python -m playwright install
-Configuração da API:
-Crie um arquivo .env na raiz do projeto com sua chave da API do Google Gemini:
+3. Variáveis de Ambiente
+Crie um arquivo .env na raiz do projeto contendo sua chave de API:
 
-Snippet de código
-GEMINI_API_KEY=Sua_Chave_Aqui
-Como Usar
-O Beyond funciona conectando-se a uma janela do Chrome que já está aberta no seu computador. Siga estes passos:
+Ini, TOML
+GEMINI_API_KEY=Sua_Chave_Aqui_XYZ
+🚀 Como Usar
+O Beyond opera em modo sidecar, acoplado ao seu navegador principal.
 
-1. Feche o Chrome
-Certifique-se de fechar todas as janelas do Google Chrome abertas.
+Passo 1: Iniciar o Chrome em Modo Debug
+Feche todas as instâncias do Chrome. Execute o comando abaixo no seu terminal para abrir o navegador com a porta de depuração habilitada:
 
-2. Abra o Chrome no Modo Debug
-Abra seu terminal (CMD, PowerShell ou Bash) e execute o comando abaixo para iniciar o Chrome com a porta de depuração aberta:
-
-Windows:
+Windows (PowerShell/CMD)
 
 PowerShell
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222
-macOS:
-
-Bash
-/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222
-Linux:
+Linux
 
 Bash
 google-chrome --remote-debugging-port=9222
-3. Acesse o Twitter/X
-Na janela do Chrome que se abriu, acesse https://x.com e certifique-se de estar logado na sua conta. Deixe a aba aberta na sua Timeline.
+macOS
 
-4. Execute o Beyond
-Em outro terminal, na pasta do projeto, rode:
+Bash
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222
+Passo 2: Acessar a Plataforma
+Na janela do Chrome que se abriu, acesse x.com e garanta que você está logado. Mantenha a aba da timeline aberta.
+
+Passo 3: Executar o Beyond
+Em um novo terminal, execute o script:
 
 Bash
 python beyond.py
-O script irá:
-
-Conectar-se à janela do Chrome aberta.
-
-Ler os tweets e baixar as imagens temporariamente.
-
-Enviar os dados para o Gemini (IA).
-
-Gerar o PDF na pasta do projeto.
-
-Funcionamento Técnico
-Conexão CDP: Em vez de abrir um novo navegador, o script usa playwright.connect_over_cdp("http://localhost:9222"). Isso permite que o script "enxergue" o que o usuário vê, aproveitando a sessão de login e cookies já existentes, sem disparar detecções de bot.
-
-IA Multimodal: Envia textos e bytes de imagens para o Google Gemini 1.5 Flash. O modelo atua como um curador, agrupando tópicos e ignorando spam.
-
-Renderização: A biblioteca FPDF compila o JSON estruturado pela IA em um arquivo visualmente limpo.
