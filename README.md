@@ -1,4 +1,3 @@
-Markdown
 <div align="center">
 
 # BEYOND
@@ -7,7 +6,7 @@ Markdown
 
 ![Python](https://img.shields.io/badge/python-3.9+-blue?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
-![Status](https://img.shields.io/badge/status-stable-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-active-success?style=flat-square)
 
 </div>
 
@@ -15,9 +14,9 @@ Markdown
 
 ## 📋 Sobre o Projeto
 
-Ferramenta CLI (Command Line Interface) desenvolvida em Python para curadoria de conteúdo pessoal.
+O **Beyond** é uma ferramenta CLI (Command Line Interface) de automação e curadoria de conteúdo.
 
-O **Beyond** conecta-se a uma instância ativa do Google Chrome via **CDP (Chrome DevTools Protocol)** para capturar a timeline do usuário no X (Twitter). Diferente de scrapers tradicionais, ele utiliza a sessão autenticada do próprio navegador, garantindo segurança e evitando bloqueios por CAPTCHA. O conteúdo é processado por IA Generativa para criar resumos executivos em PDF.
+O software conecta-se a uma instância ativa do Google Chrome via **CDP (Chrome DevTools Protocol)** para capturar a timeline do usuário no X (Twitter). Diferente de scrapers tradicionais, ele utiliza a sessão autenticada do próprio navegador, garantindo segurança e evitando bloqueios por CAPTCHA. O conteúdo extraído é processado por modelos de IA Generativa para criar resumos executivos em PDF.
 
 ---
 
@@ -35,44 +34,56 @@ O **Beyond** conecta-se a uma instância ativa do Google Chrome via **CDP (Chrom
 
 ## 📦 Instalação
 
-Siga os passos abaixo para configurar o ambiente de desenvolvimento.
+Siga os passos abaixo para configurar o ambiente.
 
 ### 1. Instalar Dependências
-```bash
-pip install playwright google-generativeai fpdf rich python-dotenv requests
-2. Configurar Drivers
-Necessário para o funcionamento do Playwright.
 
-Bash
-python -m playwright install
-3. Variáveis de Ambiente
-Crie um arquivo .env na raiz do projeto contendo sua chave de API:
+Instale as bibliotecas necessárias listadas no projeto:
 
-Ini, TOML
-GEMINI_API_KEY=Sua_Chave_Aqui_XYZ
-🚀 Como Usar
-O Beyond opera em modo sidecar, acoplado ao seu navegador principal.
+    pip install playwright google-generativeai fpdf rich python-dotenv requests
 
-Passo 1: Iniciar o Chrome em Modo Debug
-Feche todas as instâncias do Chrome. Execute o comando abaixo no seu terminal para abrir o navegador com a porta de depuração habilitada:
+### 2. Configurar Drivers
 
-Windows (PowerShell/CMD)
+Necessário para o funcionamento do motor do Playwright:
 
-PowerShell
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222
-Linux
+    python -m playwright install
 
-Bash
-google-chrome --remote-debugging-port=9222
-macOS
+### 3. Variáveis de Ambiente
 
-Bash
-/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222
-Passo 2: Acessar a Plataforma
-Na janela do Chrome que se abriu, acesse x.com e garanta que você está logado. Mantenha a aba da timeline aberta.
+Crie um arquivo chamado `.env` na raiz do projeto contendo sua chave de API do Google Gemini:
 
-Passo 3: Executar o Beyond
-Em um novo terminal, execute o script:
+    GEMINI_API_KEY=Sua_Chave_Aqui_XYZ
 
-Bash
-python beyond.py
+---
+
+## 🚀 Como Usar
+
+O Beyond opera em modo *sidecar*, acoplado ao seu navegador principal.
+
+### Passo 1: Iniciar o Chrome em Modo Debug
+
+Feche todas as instâncias do Chrome abertas no computador. Execute o comando abaixo no seu terminal para abrir o navegador com a porta de depuração habilitada:
+
+**Windows (PowerShell ou CMD)**
+
+    "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222
+
+**Linux**
+
+    google-chrome --remote-debugging-port=9222
+
+**macOS**
+
+    /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222
+
+### Passo 2: Acessar a Plataforma
+
+Na janela do Chrome que se abriu, acesse **x.com** e garanta que você está logado. Mantenha a aba da timeline aberta.
+
+### Passo 3: Executar o Script
+
+Em um novo terminal, dentro da pasta do projeto, execute:
+
+    python beyond.py
+
+---
